@@ -1,18 +1,32 @@
 import type { Metadata } from "next";
-import { Outfit, JetBrains_Mono } from "next/font/google";
+import { Instrument_Serif, DM_Sans, Caveat, JetBrains_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import "./globals.css";
 
-const outfit = Outfit({
+const serif = Instrument_Serif({
     subsets: ["latin"],
-    variable: "--font-outfit",
-    display: 'swap',
+    weight: "400",
+    style: ["normal", "italic"],
+    variable: "--font-serif",
+    display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const sans = DM_Sans({
     subsets: ["latin"],
-    variable: "--font-jetbrains-mono",
-    display: 'swap',
+    variable: "--font-sans",
+    display: "swap",
+});
+
+const hand = Caveat({
+    subsets: ["latin"],
+    variable: "--font-hand",
+    display: "swap",
+});
+
+const mono = JetBrains_Mono({
+    subsets: ["latin"],
+    variable: "--font-mono",
+    display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -102,9 +116,9 @@ export default function RootLayout({
                     }}
                 />
             </head>
-            <body className={`${outfit.variable} ${jetbrainsMono.variable} font-sans bg-paper text-ink min-h-screen selection:bg-accent/30`}>
+            <body className={`${serif.variable} ${sans.variable} ${hand.variable} ${mono.variable} font-sans bg-paper text-ink min-h-screen antialiased`}>
                 <Navbar />
-                <main className="pt-20">
+                <main>
                     {children}
                 </main>
             </body>

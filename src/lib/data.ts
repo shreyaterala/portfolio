@@ -11,6 +11,9 @@ import { cis } from "./projects/cis";
 import { ur5 } from "./projects/ur5";
 import { pid } from "./projects/pid";
 import { safe_rl } from "./projects/safe_rl";
+import { haptic_il } from "./projects/haptic_il";
+import { shear_insole } from "./projects/shear_insole";
+import { parseMeta } from "./format";
 import { Project as ProjectType } from "./types";
 
 export const projectsData: Record<string, ProjectType> = {
@@ -27,6 +30,8 @@ export const projectsData: Record<string, ProjectType> = {
     ur5,
     pid,
     safe_rl,
+    haptic_il,
+    shear_insole,
 };
 
 export const ProjectAPI = {
@@ -34,15 +39,9 @@ export const ProjectAPI = {
         const projects = Object.values(projectsData);
         console.log("Projects found inside findAll:", projects.length);
 
-        // Helper to parse date from "Start - End | Role" or "Date | Role" string
-        const parseDate = (meta: string) => {
-            const datePart = meta.split('|')[0].trim();
-            // If it's a range (contains "-"), take the second part (end date)
-            const dateStr = datePart.includes('-') ? datePart.split('-')[1].trim() : datePart;
-            return new Date(dateStr).getTime();
-        };
-
-        return projects.sort((a, b) => parseDate(b.meta) - parseDate(a.meta));
+        // Newest end date first; ongoing ("Present") projects lead
+        const endTime = (meta: string) => parseMeta(meta).endDate.getTime();
+        return projects.sort((a, b) => endTime(b.meta) - endTime(a.meta));
     },
     findById: async (id: string) => projectsData[id]
 };

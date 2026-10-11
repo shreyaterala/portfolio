@@ -25,7 +25,11 @@ export const experienceData: ExperienceItem[] = [
         institution: "Roche",
         role: "Advanced Systems Engineering Intern",
         date: "May 2026 - Aug 2026",
-        type: "work"
+        type: "work",
+        accomplishments: [
+            "Led a robotics automation project to enable asynchronous management of instrumentation using a custom SCADA architecture to coordinate camera-based instrument localization, image classification, and safety LiDAR information for cognitive operation.",
+            "Demonstrated multiple assay rounds running autonomously on a single instrument to key business stakeholders."
+        ]
     },
     {
         id: "amazon",

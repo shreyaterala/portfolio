@@ -1,190 +1,248 @@
 import Link from "next/link";
+import { CSSProperties } from "react";
 import { ProjectAPI } from "@/lib/data";
+import { dateStamp } from "@/lib/format";
+import { skillGroups } from "@/lib/skills";
+import { Project } from "@/lib/types";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
+import FilmStrip from "@/components/FilmStrip";
 import ProjectsSection from "@/components/ProjectsSection";
-import SkillsSection from "@/components/SkillsSection";
+
+// Hand-picked prints for the hero stack (chosen for photos over diagrams)
+const HERO_PRINTS: { id: string; className: string; tilt: number }[] = [
+    { id: "ur5", className: "left-[2%] top-[2%] w-[45%]", tilt: -6 },
+    { id: "battlebot", className: "right-[2%] top-0 w-[44%]", tilt: 5 },
+    { id: "haptic", className: "left-[6%] bottom-[1%] w-[44%]", tilt: 3 },
+    { id: "epic", className: "right-0 bottom-0 w-[43%]", tilt: -4 },
+];
+
+const CONTACT_LINKS = [
+    { label: "GitHub", href: "https://github.com/shreyaterala" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/shreya-terala/" },
+    { label: "Email", href: "mailto:shreyaterala@outlook.com" },
+];
 
 export default async function Home() {
     const projects = await ProjectAPI.findAll();
-    const featured = projects.filter((p) => p.featured);
-    const proofStrip = (featured.length >= 3 ? featured : projects).slice(0, 4);
+    const byId = new Map(projects.map((p) => [p.id, p]));
+    const heroPrints = HERO_PRINTS.filter((h) => byId.has(h.id)).map((h) => ({
+        ...h,
+        project: byId.get(h.id)!,
+    }));
 
     return (
-        <div className="w-full pb-24">
-            {/* Landing Hero - Full Screen, Minimal */}
-            <section className="min-h-[calc(100vh-5rem)] flex flex-col justify-center items-start md:items-center relative border-b border-slate-200/50 dark:border-slate-800/50 overflow-hidden">
-                {/* Demo Video Background - desktop only, very subtle */}
-                <video
-                    className="hidden md:block absolute inset-0 w-full h-full object-cover opacity-[0.12] dark:opacity-[0.18] pointer-events-none z-0 filter blur-[2px]"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
+        <div className="w-full">
+            {/* ─── Hero ─────────────────────────────────────────── */}
+            <section className="relative overflow-hidden pt-28 md:pt-32 pb-20 md:pb-28">
+                <div aria-hidden="true" className="sky absolute inset-0 pointer-events-none" />
+                <div aria-hidden="true" className="stars absolute inset-0 pointer-events-none" />
+                {/* Setting sun on the horizon */}
+                <div
                     aria-hidden="true"
-                    preload="metadata"
-                >
-                    <source src="/portfolio/assets/ur5/ik_demo.mp4" type="video/mp4" />
-                </video>
+                    className="absolute -bottom-24 right-[8%] w-72 h-72 md:w-[26rem] md:h-[26rem] rounded-full bg-gradient-to-b from-sun via-accent to-dusk opacity-70 dark:opacity-55 pointer-events-none [mask-image:repeating-linear-gradient(to_bottom,#000_0_14px,transparent_14px_18px)]"
+                />
 
-                {/* Abstract Background Blobs */}
-                <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
-                    <div className="absolute -top-20 -right-20 md:top-0 md:right-1/4 w-72 h-72 md:w-96 md:h-96 bg-accent/20 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-[50px] md:blur-[100px] opacity-40 animate-blob"></div>
-                    <div className="absolute top-40 -left-20 md:top-0 md:right-3/4 w-72 h-72 md:w-96 md:h-96 bg-emerald-200 dark:bg-emerald-900/40 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-[50px] md:blur-[100px] opacity-40 animate-blob" style={{ animationDelay: "2s" }}></div>
-                    <div className="absolute -bottom-20 right-0 md:-bottom-32 md:left-1/2 w-72 h-72 md:w-96 md:h-96 bg-cyan-200 dark:bg-cyan-900/40 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-[50px] md:blur-[100px] opacity-40 animate-blob" style={{ animationDelay: "4s" }}></div>
-                    {/* Soft Vignette to prevent hard edges */}
-                    <div className="absolute inset-0 shadow-[inset_0_0_80px_rgb(var(--color-paper))] md:shadow-[inset_0_0_150px_rgb(var(--color-paper))] pointer-events-none"></div>
-                </div>
-
-                <div className="flex flex-col md:items-center z-10 px-6 md:px-0 w-full">
-                    <div className="flex items-center gap-2 mb-6 md:self-center">
-                        <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div>
-                        <span className="text-[10px] font-mono text-slate-600 dark:text-slate-400 font-bold tracking-widest uppercase">
-                            System: Online — Currently @ JHU Robotics
-                        </span>
-                    </div>
-
-                    <h1 className="text-6xl md:text-9xl font-bold tracking-tighter text-ink leading-[0.9] mb-4 md:text-center">
-                        Shreya<br className="md:hidden" /> Terala
-                    </h1>
-
-                    <span className="text-xl md:text-2xl text-slate-500 dark:text-slate-400 font-light tracking-wide md:text-center max-w-lg">
-                        Building the bridge between <span className="text-accent font-medium">rigid systems</span> and the <span className="text-accent font-medium">human experience</span>.
-                    </span>
-
-                    {/* Hero CTAs */}
-                    <div className="mt-10 flex flex-col sm:flex-row gap-3 md:self-center">
-                        <a
-                            href="#projects"
-                            className="group inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest px-6 py-3 bg-ink text-paper rounded-full hover:opacity-80 transition-all shadow-lg shadow-slate-900/10"
-                        >
-                            View Projects
-                            <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                            </svg>
-                        </a>
-                        <a
-                            href="/portfolio/assets/Resume.pdf"
-                            target="_blank"
-                            className="group inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest px-6 py-3 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 rounded-full hover:border-ink hover:text-ink dark:hover:text-ink hover:bg-white dark:hover:bg-slate-900 transition-all"
-                        >
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
-                            </svg>
-                            Resume
-                        </a>
-                    </div>
-
-                    {/* Proof strip — featured project thumbnails */}
-                    <div className="mt-12 w-full max-w-3xl px-2 md:px-0 md:self-center">
-                        <div className="flex items-center gap-3 mb-3 md:justify-center">
-                            <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500 uppercase tracking-widest">Selected Work</span>
-                            <div className="h-px flex-1 md:max-w-[120px] bg-slate-200 dark:bg-slate-700" />
+                <div className="relative max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-14 lg:gap-10 items-center">
+                    <div className="animate-rise-in">
+                        <div className="flex items-center gap-2 mb-6">
+                            <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+                            <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent">
+                                System: Online — Currently @ JHU Robotics
+                            </span>
                         </div>
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                            {proofStrip.map((project) => (
-                                <Link
-                                    key={project.id}
-                                    href={`/project/${project.id}`}
-                                    className="group relative aspect-[4/3] overflow-hidden rounded-lg border border-slate-200/70 dark:border-slate-700/70 bg-white/60 dark:bg-slate-900/60 hover:border-accent transition-all"
-                                >
-                                    <img
-                                        src={project.image}
-                                        alt={project.title}
-                                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/0 to-slate-900/0 opacity-90" />
-                                    <div className="absolute bottom-0 inset-x-0 p-2">
-                                        <p className="text-[10px] font-mono text-white/90 uppercase tracking-wider line-clamp-1">
-                                            {project.title}
-                                        </p>
-                                    </div>
-                                </Link>
+                        <h1 className="font-serif text-[4.75rem] sm:text-8xl md:text-[8.5rem] leading-[0.82] tracking-tight text-ink">
+                            Shreya
+                            <br />
+                            <em className="bg-gradient-to-r from-accent via-dusk to-twilight bg-clip-text text-transparent pr-2">
+                                Terala
+                            </em>
+                        </h1>
+                        <p className="mt-8 max-w-xl text-xl md:text-2xl text-ink/80 leading-relaxed text-balance">
+                            Building the bridge between{" "}
+                            <span className="font-serif italic text-accent text-[1.15em]">rigid systems</span> and the{" "}
+                            <span className="font-serif italic text-accent text-[1.15em]">human experience</span>.
+                        </p>
+
+                        <div className="mt-10 flex flex-wrap gap-3">
+                            <a
+                                href="#projects"
+                                className="group inline-flex items-center gap-2 rounded-full bg-ink text-paper px-6 py-3 text-sm font-medium hover:bg-accent transition-colors"
+                            >
+                                View Projects
+                                <span className="transition-transform group-hover:translate-x-0.5">→</span>
+                            </a>
+                            <a
+                                href="/portfolio/assets/Resume.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 rounded-full border border-ink/30 px-6 py-3 text-sm font-medium text-ink hover:border-accent hover:text-accent transition-colors"
+                            >
+                                Resume
+                            </a>
+                        </div>
+                    </div>
+
+                    {/* Selected work: polaroid stack */}
+                    <div>
+                        <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted mb-4 lg:text-right">
+                            Selected Work
+                        </p>
+                        <div className="relative h-[440px] sm:h-[580px] lg:h-[620px] max-w-[560px] w-full mx-auto">
+                            {heroPrints.map(({ id, className, tilt, project }, i) => (
+                                <Polaroid
+                                    key={id}
+                                    project={project}
+                                    tilt={tilt}
+                                    className={className}
+                                    delay={150 + i * 120}
+                                />
                             ))}
                         </div>
                     </div>
                 </div>
-
-                {/* Scroll Indicator */}
-                <div className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 text-slate-400 dark:text-slate-500 animate-bounce">
-                    <span className="text-[10px] font-mono tracking-widest uppercase">Scroll</span>
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
-                </div>
             </section>
 
-            <div className="max-w-7xl mx-auto px-6">
-                {/* About Section - Below the Fold */}
-                <section id="about" className="py-32 flex flex-col md:flex-row gap-16 items-center">
-                    {/* Profile Image Column */}
-                    <div className="w-full md:w-1/3 flex justify-center md:justify-start">
-                        <div className="relative group">
-                            <div className="absolute -inset-2 bg-gradient-to-tr from-accent to-slate-200 dark:to-slate-700 rounded-2xl opacity-20 group-hover:opacity-40 transition-opacity blur-lg"></div>
-                            <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-2xl overflow-hidden shadow-lg rotate-3 transition-transform duration-500 group-hover:rotate-0">
-                                <img
-                                    src="/portfolio/assets/profile.jpg"
-                                    alt="Shreya Terala"
-                                    className="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-700"
-                                />
-                            </div>
-                            <div className="absolute -bottom-8 -right-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-lg text-xs font-mono text-slate-500 dark:text-slate-400 shadow-sm">
-                                SHREYA_TERALA
-                            </div>
-                        </div>
-                    </div>
+            <FilmStrip />
 
-                    {/* Bio Content Column */}
-                    <div className="w-full md:w-2/3 space-y-8">
-                        <h2 className="text-4xl font-bold text-ink tracking-tight">About Me</h2>
-                        <div className="space-y-6 text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-light">
+            <ProjectsSection projects={projects} />
+
+            <ExperienceTimeline />
+
+            {/* ─── About ───────────────────────────────────────── */}
+            <section id="about" className="py-24 md:py-32 scroll-mt-16 border-t border-hairline">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-[auto_minmax(0,1fr)] gap-12 md:gap-20 items-start">
+                    <figure className="photo-print p-3 pb-12 w-60 md:w-72 mx-auto md:mx-0 [transform:rotate(-3deg)] hover:[transform:rotate(0deg)] transition-transform duration-500 relative">
+                        <img
+                            src="/portfolio/assets/profile.jpg"
+                            alt="Shreya Terala"
+                            className="w-full aspect-[4/5] object-cover"
+                        />
+                        <figcaption className="absolute bottom-2.5 inset-x-0 text-center font-hand text-2xl text-ink/80">
+                            Shreya Terala
+                        </figcaption>
+                    </figure>
+
+                    <div>
+                        <h2 className="font-serif text-5xl md:text-6xl leading-[0.95] text-ink">
+                            About <em className="text-accent">Me</em>
+                        </h2>
+                        <div className="mt-8 space-y-5 text-lg text-ink/80 leading-relaxed max-w-2xl">
                             <p>
-                                Hello! I'm a Robotics and Mechanical Engineer passionate about designing technology that feels natural to use. I specialize in bridging the gap between complex electromechanical systems and human intuition, creating assistive technologies that are mechanically robust yet seamlessly integrated into everyday life.
+                                Hello! I&rsquo;m a Robotics and Mechanical Engineer passionate about designing technology that feels natural to use. I specialize in bridging the gap between complex electromechanical systems and human intuition, creating assistive technologies that are mechanically robust yet seamlessly integrated into everyday life.
                             </p>
                             <p>
-                                I'm currently pursuing my Master's in Robotics at Johns Hopkins University, building on my B.S. in Mechanical Engineering with a minor in Robotics from Georgia Institute of Technology. My academic foundation spans mechanical design, mechatronics, and robotics systems, skills I've applied across diverse projects and real-world challenges.
+                                I&rsquo;m currently pursuing my Master&rsquo;s in Robotics at Johns Hopkins University, building on my B.S. in Mechanical Engineering with a minor in Robotics from Georgia Institute of Technology. My academic foundation spans mechanical design, mechatronics, and robotics systems, skills I&rsquo;ve applied across diverse projects and real-world challenges.
                             </p>
                             <p>
-                                Professionally, I've developed hardware solutions at Amazon Robotics and Rockwell Automation, and conducted research on lower-limb exoskeletons at the EPIC Lab. Whether I'm iterating on designs in the lab or exploring new perspectives outside of it, curiosity drives everything I do.
+                                Professionally, I&rsquo;ve developed hardware solutions at Amazon Robotics and Rockwell Automation, and conducted research on lower-limb exoskeletons at the EPIC Lab. Whether I&rsquo;m iterating on designs in the lab or exploring new perspectives outside of it, curiosity drives everything I do.
                             </p>
                         </div>
 
-                        <div className="pt-4 flex flex-col sm:flex-row gap-4">
-                            <a href="#projects" className="group flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest px-8 py-3 bg-ink text-paper rounded-full hover:opacity-80 transition-all shadow-lg shadow-slate-900/10">
+                        <div className="mt-8 flex flex-wrap gap-3">
+                            <a
+                                href="#projects"
+                                className="group inline-flex items-center gap-2 rounded-full bg-ink text-paper px-6 py-3 text-sm font-medium hover:bg-accent transition-colors"
+                            >
                                 View My Work
-                                <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+                                <span className="transition-transform group-hover:translate-x-0.5">→</span>
                             </a>
-                            <a href="#contact" className="group flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest px-8 py-3 border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 rounded-full hover:border-ink hover:text-ink dark:hover:text-ink hover:bg-white dark:hover:bg-slate-900 transition-all">
+                            <a
+                                href="#contact"
+                                className="inline-flex items-center gap-2 rounded-full border border-ink/30 px-6 py-3 text-sm font-medium text-ink hover:border-accent hover:text-accent transition-colors"
+                            >
                                 Connect with Me!
                             </a>
                         </div>
-                    </div>
-                </section>
 
-                <SkillsSection projects={projects} />
-
-                <ProjectsSection projects={projects} />
-
-                <ExperienceTimeline />
-
-                <div id="contact" className="pt-16 border-t border-slate-200/50 dark:border-slate-800/50 flex flex-col md:flex-row md:items-center justify-between gap-8 text-sm font-mono text-slate-400 dark:text-slate-500">
-                    <div className="space-y-2">
-                        <p className="uppercase tracking-widest">© 2026 Shreya Terala</p>
-                        <a
-                            href="/portfolio/assets/Resume.pdf"
-                            target="_blank"
-                            className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-ink dark:hover:text-ink transition-colors"
-                        >
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
-                            </svg>
-                            Download Resume
-                        </a>
-                    </div>
-                    <div className="flex gap-8">
-                        <a href="https://github.com/shreyaterala" target="_blank" className="hover:text-ink dark:hover:text-ink transition-colors uppercase tracking-widest">GitHub</a>
-                        <a href="https://www.linkedin.com/in/shreya-terala/" target="_blank" className="hover:text-ink dark:hover:text-ink transition-colors uppercase tracking-widest">LinkedIn</a>
-                        <a href="mailto:shreyaterala@outlook.com" className="hover:text-ink dark:hover:text-ink transition-colors uppercase tracking-widest">Email</a>
+                        {/* Skills */}
+                        <div id="skills" className="mt-16 scroll-mt-24">
+                            <h3 className="font-serif text-4xl text-ink mb-8">Skills</h3>
+                            <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-x-10 gap-y-8">
+                                {skillGroups.map((group) => (
+                                    <div key={group.axis}>
+                                        <h4 className="font-serif text-2xl text-ink">{group.axis}</h4>
+                                        <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+                                            {group.blurb}
+                                        </p>
+                                        <p className="mt-2 text-sm text-muted leading-relaxed">
+                                            {group.skills.map((s) => s.name).join(" · ")}
+                                        </p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </section>
+
+            {/* ─── Contact / sunset footer ─────────────────────── */}
+            <footer id="contact" className="relative overflow-hidden scroll-mt-16 pt-20 md:pt-24 bg-gradient-to-b from-paper via-dusk/20 to-sun/40 dark:via-twilight/20 dark:to-accent/25">
+                <div aria-hidden="true" className="stars absolute inset-0 pointer-events-none" />
+                <div
+                    aria-hidden="true"
+                    className="absolute left-1/2 -translate-x-1/2 -bottom-[17rem] w-[26rem] h-[26rem] md:-bottom-[20rem] md:w-[32rem] md:h-[32rem] rounded-full bg-gradient-to-b from-sun via-accent to-dusk opacity-80 dark:opacity-60 pointer-events-none [mask-image:repeating-linear-gradient(to_bottom,#000_0_16px,transparent_16px_21px)]"
+                />
+                <div className="relative max-w-7xl mx-auto px-4 sm:px-6 text-center">
+                    <div className="flex flex-wrap justify-center gap-x-10 gap-y-3 font-mono text-xs uppercase tracking-[0.25em] text-ink/80">
+                        {CONTACT_LINKS.map((l) => (
+                            <a
+                                key={l.label}
+                                href={l.href}
+                                target={l.href.startsWith("http") ? "_blank" : undefined}
+                                rel="noopener noreferrer"
+                                className="hover:text-accent transition-colors"
+                            >
+                                {l.label}
+                            </a>
+                        ))}
+                    </div>
+                    <a
+                        href="/portfolio/assets/Resume.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink text-paper px-7 py-3.5 text-sm font-medium hover:bg-accent transition-colors"
+                    >
+                        Download Resume
+                    </a>
+                    <p className="mt-12 font-mono text-[10px] uppercase tracking-[0.3em] text-muted">
+                        © 2026 Shreya Terala
+                    </p>
+                    <div aria-hidden="true" className="h-56 md:h-60" />
+                </div>
+            </footer>
         </div>
+    );
+}
+
+function Polaroid({
+    project,
+    tilt,
+    className,
+    delay,
+}: {
+    project: Project;
+    tilt: number;
+    className: string;
+    delay: number;
+}) {
+    const stamp = dateStamp(project);
+    return (
+        <Link
+            href={`/project/${project.id}`}
+            style={{ "--tilt": `${tilt}deg`, animationDelay: `${delay}ms` } as CSSProperties}
+            className={`group absolute photo-print p-2.5 pb-11 sm:p-3 sm:pb-12 animate-rise-in [transform:rotate(var(--tilt))] hover:[transform:rotate(0deg)_scale(1.05)] hover:z-20 focus-visible:z-20 focus-visible:[transform:rotate(0deg)_scale(1.05)] transition-transform duration-500 ease-out outline-none ${className}`}
+        >
+            <div className="relative overflow-hidden bg-hairline/40">
+                <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full aspect-square object-cover"
+                />
+                {stamp && <span className="date-stamp absolute right-2 bottom-1.5 text-[11px]">{stamp}</span>}
+            </div>
+            <span className="absolute bottom-2 sm:bottom-2.5 inset-x-0 text-center font-hand text-lg sm:text-2xl text-ink/80 group-hover:text-accent transition-colors truncate px-3">
+                {project.title}
+            </span>
+        </Link>
     );
 }

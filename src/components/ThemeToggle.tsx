@@ -65,7 +65,7 @@ export default function ThemeToggle({ className = "" }: ThemeToggleProps) {
         return (
             <span
                 aria-hidden="true"
-                className={`inline-block w-10 h-10 rounded-full border border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-900/70 ${className}`}
+                className={`inline-block w-10 h-10 rounded-full border border-hairline bg-surface/70 ${className}`}
             />
         );
     }
@@ -78,7 +78,7 @@ export default function ThemeToggle({ className = "" }: ThemeToggleProps) {
             onClick={toggle}
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className={`inline-flex items-center justify-center w-10 h-10 rounded-full border border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-900/70 text-ink hover:border-ink dark:hover:border-accent transition-colors ${className}`}
+            className={`inline-flex items-center justify-center w-10 h-10 rounded-full border border-hairline bg-surface/70 text-ink hover:border-accent hover:text-accent transition-colors ${className}`}
         >
             {isDark ? (
                 // Sun icon

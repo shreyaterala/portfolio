@@ -16,6 +16,7 @@ const NAV_LINKS = [
 export default function Navbar() {
     const pathname = usePathname();
     const [mobileOpen, setMobileOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
 
     const isHome = pathname === "/";
 
@@ -34,6 +35,13 @@ export default function Navbar() {
         setMobileOpen(false);
     }, [pathname]);
 
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 24);
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
+
     const handleScroll = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
         if (isHome) {
             e.preventDefault();
@@ -48,22 +56,32 @@ export default function Navbar() {
 
     return (
         <>
-            <nav className="fixed top-0 left-0 right-0 z-40 bg-paper/80 backdrop-blur-sm border-b border-slate-200/50 dark:border-slate-700/50">
-                <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <nav
+                className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+                    scrolled || mobileOpen
+                        ? "bg-paper/85 backdrop-blur-md border-b border-hairline"
+                        : "bg-transparent border-b border-transparent"
+                }`}
+            >
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
                     <Link
                         href="/"
-                        className="text-xs font-bold tracking-[0.2em] font-mono text-slate-400 hover:text-ink transition-colors"
+                        className="group flex items-center gap-2.5 font-serif text-2xl text-ink"
                     >
-                        SHREYA TERALA
+                        <span
+                            aria-hidden="true"
+                            className="w-3.5 h-3.5 rounded-full bg-gradient-to-b from-sun to-accent group-hover:scale-125 transition-transform"
+                        />
+                        Shreya Terala
                     </Link>
 
-                    <div className="hidden lg:flex items-center gap-6">
+                    <div className="hidden md:flex items-center gap-8">
                         {NAV_LINKS.map((link) => (
                             <Link
                                 key={link.href}
                                 href={isHome ? `#${link.href}` : `/#${link.href}`}
                                 onClick={(e) => handleScroll(e, link.href)}
-                                className="text-xs font-bold uppercase tracking-widest hover:text-slate-500 transition-colors"
+                                className="text-sm text-ink/80 hover:text-accent transition-colors"
                             >
                                 {link.label}
                             </Link>
@@ -75,7 +93,7 @@ export default function Navbar() {
 
                         <a
                             href="/portfolio/assets/Resume.pdf"
-                            className="hidden sm:inline-flex text-xs font-bold uppercase tracking-widest px-6 py-2 bg-ink text-paper rounded-full hover:opacity-80 transition-all shadow-lg shadow-slate-900/10"
+                            className="hidden sm:inline-flex text-sm font-medium px-5 py-2 bg-ink text-paper rounded-full hover:bg-accent transition-colors"
                             target="_blank"
                         >
                             Resume
@@ -87,7 +105,7 @@ export default function Navbar() {
                             aria-label={mobileOpen ? "Close menu" : "Open menu"}
                             aria-expanded={mobileOpen}
                             onClick={() => setMobileOpen((v) => !v)}
-                            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-900/70 hover:border-ink dark:hover:border-accent transition-colors"
+                            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-hairline bg-surface/70 hover:border-accent transition-colors"
                         >
                             <svg
                                 className="w-5 h-5 text-ink"
@@ -119,7 +137,7 @@ export default function Navbar() {
 
             {/* Mobile sheet */}
             <div
-                className={`fixed inset-0 z-30 lg:hidden transition-opacity duration-300 ${
+                className={`fixed inset-0 z-30 md:hidden transition-opacity duration-300 ${
                     mobileOpen
                         ? "opacity-100 pointer-events-auto"
                         : "opacity-0 pointer-events-none"
@@ -131,17 +149,17 @@ export default function Navbar() {
                     onClick={() => setMobileOpen(false)}
                 />
                 <div
-                    className={`absolute top-16 left-0 right-0 bg-paper border-b border-slate-200 dark:border-slate-700 shadow-xl transition-transform duration-300 ${
+                    className={`absolute top-16 left-0 right-0 bg-paper border-b border-hairline shadow-xl transition-transform duration-300 ${
                         mobileOpen ? "translate-y-0" : "-translate-y-4"
                     }`}
                 >
-                    <div className="px-6 py-8 flex flex-col gap-1">
+                    <div className="px-4 sm:px-6 py-6 flex flex-col gap-1">
                         {NAV_LINKS.map((link) => (
                             <Link
                                 key={link.href}
                                 href={isHome ? `#${link.href}` : `/#${link.href}`}
                                 onClick={(e) => handleScroll(e, link.href)}
-                                className="text-base font-bold uppercase tracking-widest text-ink hover:text-accent transition-colors py-3 border-b border-slate-100 dark:border-slate-800 last:border-b-0"
+                                className="font-serif text-3xl text-ink hover:text-accent transition-colors py-3 border-b border-hairline last:border-b-0"
                             >
                                 {link.label}
                             </Link>
@@ -149,7 +167,7 @@ export default function Navbar() {
                         <a
                             href="/portfolio/assets/Resume.pdf"
                             target="_blank"
-                            className="mt-4 inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest px-6 py-3 bg-ink text-paper rounded-full hover:opacity-80 transition-all"
+                            className="mt-6 inline-flex items-center justify-center gap-2 text-sm font-medium px-6 py-3 bg-ink text-paper rounded-full hover:bg-accent transition-colors"
                         >
                             Download Resume
                             <svg

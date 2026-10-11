@@ -1,5 +1,18 @@
-const { renameSync, rmSync, existsSync } = require('fs');
+const { renameSync, rmSync, existsSync, readdirSync } = require('fs');
 const { spawn } = require('child_process');
+
+// Sweep any leftover .next-old-* temp dirs from prior runs that were killed
+// before their cleanup ran (e.g. hard exit or a OneDrive lock at delete time).
+for (const entry of readdirSync('.')) {
+  if (entry.startsWith('.next-old-')) {
+    try {
+      rmSync(entry, { recursive: true, force: true });
+      console.log(`Removed leftover temp dir ${entry}`);
+    } catch (err) {
+      console.warn(`Could not remove leftover ${entry}:`, err.message);
+    }
+  }
+}
 
 let tempDir = null;
 

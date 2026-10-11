@@ -15,12 +15,12 @@ export const breath: Project = {
         "Validated thermal and structural safety via ANSYS FEA"
     ],
     takeaways: [
-        "Achieved <50ms system latency for causal feedback",
+        "Achieved 150-350ms exhale-to-vibration latency, within the 250ms target",
         "Rated 8.4/10 for comfort in clinical trials",
         "Offers non-pharmaceutical intervention for anxiety/PTSD"
     ],
     headlineMetrics: [
-        { value: "<50 ms", label: "Sense-to-actuation latency" },
+        { value: "150-350 ms", label: "Exhale-to-vibration latency" },
         { value: "8.4/10", label: "Comfort rating (clinical)" },
         { value: "24-bit", label: "ADC for strain sensing" },
     ],
@@ -91,7 +91,7 @@ export const breath: Project = {
 
         <h2>Performance</h2>
         <ul>
-            <li><strong>Responsiveness:</strong> Achieved a total system latency of &lt;50ms, providing feedback that feels instantaneous and causal to the user.</li>
+            <li><strong>Responsiveness:</strong> &lt;50ms electronics processing latency; the end-to-end exhale-to-vibration delay measured 150-350ms in trials (within the 250ms target), keeping the feedback causal to the user.</li>
             <li><strong>Battery Life:</strong> Integrated LiPo power management with voltage monitoring on the ESP32 (reading pin A13) to ensure all-day operation, with automatic low-battery indication.</li>
         </ul>
     </div>`,

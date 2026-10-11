@@ -9,7 +9,7 @@ export const me2110: Project = {
     technologies: ["Solidworks", "Rapid Prototyping", "Arduino", "Fabrication", "Mechatronics", "Pneumatics", "System Integration"],
     summary: "Built an autonomous electromechanical robot for the 'Lord of the Rings' design challenge, integrating multiple subsystems to complete tasks within 40 seconds.",
     features: [
-        "Six-stage pneumatic scissor lift for 31-inch vertical extension",
+        "Six-stage pneumatic scissor lift driven by a single pneumatic piston",
         "Gravity-fed passive wing deployment for defensive efficiency",
         "Dual linear solenoid ramp for precise troop deployment",
         "Reliability-first design philosophy with rigid structural integrations"
@@ -21,7 +21,7 @@ export const me2110: Project = {
     ],
     headlineMetrics: [
         { value: "40 s", label: "Autonomous window" },
-        { value: "31 in", label: "Vertical scissor-lift reach" },
+        { value: "6-stage", label: "Pneumatic scissor lift" },
         { value: "$100", label: "Strict budget cap" },
     ],
     myContribution: "Team mechanical lead — pneumatic lift system, structural integration",
@@ -56,7 +56,7 @@ export const me2110: Project = {
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 my-8 items-center">
             <div>
                 <h3>1. Pneumatic Scissor Lift (Ring Placement)</h3>
-                <p>To reach the 31-inch target height of "Mt. Doom" within the size constraints, we engineered a <strong>six-stage pneumatic scissor lift</strong>.</p>
+                <p>To reach the top of "Mt. Doom" within the size constraints, we engineered a <strong>six-stage pneumatic scissor lift</strong>.</p>
                 <ul>
                     <li><strong>Actuation:</strong> Powered by a single pneumatic piston, ensuring a consistent and purely mechanical extension every time.</li>
                     <li><strong>Stability:</strong> Constructed from reinforced beams with bolt joints to minimize lateral sway during the 2-second deployment window.</li>

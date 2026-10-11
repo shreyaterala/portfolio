@@ -11,7 +11,7 @@ export const rubi: Project = {
     features: [
         "Custom YOLOv8 Object Detection pipeline for robust facelet classification",
         "Master-Slave architecture: PC (Vision/Kociemba) + Seeed XIAO nRF52840 (Control)",
-        "6x stripped SG90 servo motors with custom 3D-printed gearboxes",
+        "6x stripped MG90S servo motors with custom 3D-printed gearboxes",
         "Bluetooth Low Energy (BLE) using Bleak for wireless command serialization"
     ],
     takeaways: [
@@ -73,7 +73,7 @@ export const rubi: Project = {
         
         <ul>
             <li><strong>Wireless Communication:</strong> Utilized the <strong>Bleak</strong> library to establish a Bluetooth Low Energy (BLE) link between the Python backend and the robot's <strong>Seeed XIAO nRF52840</strong> microcontroller. Move commands are serialized and written to a custom GATT characteristic.</li>
-            <li><strong>Actuation:</strong> 6x motors from SG90s drive the faces via custom 3D resin printed gearboxes. </li>
+            <li><strong>Actuation:</strong> 6x MG90S servos (driven bidirectionally via DRV8833 drivers) turn the faces through custom 3D resin printed gearboxes. </li>
         </ul>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
             <img src="/portfolio/assets/rubi/cube_internal.jpeg" alt="Internal Mechanism" class="rounded-lg border border-slate-200/50">

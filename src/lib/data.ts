@@ -13,6 +13,8 @@ import { pid } from "./projects/pid";
 import { safe_rl } from "./projects/safe_rl";
 import { haptic_il } from "./projects/haptic_il";
 import { quad_pendulum } from "./projects/quad_pendulum";
+import { microduck } from "./projects/microduck";
+import { adaptive_push } from "./projects/adaptive_push";
 import { parseMeta } from "./format";
 import { Project as ProjectType } from "./types";
 
@@ -32,6 +34,8 @@ export const projectsData: Record<string, ProjectType> = {
     safe_rl,
     haptic_il,
     quad_pendulum,
+    microduck,
+    adaptive_push,
 };
 
 export const ProjectAPI = {

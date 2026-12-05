@@ -12,7 +12,7 @@ import { ur5 } from "./projects/ur5";
 import { pid } from "./projects/pid";
 import { safe_rl } from "./projects/safe_rl";
 import { haptic_il } from "./projects/haptic_il";
-import { shear_insole } from "./projects/shear_insole";
+import { quad_pendulum } from "./projects/quad_pendulum";
 import { parseMeta } from "./format";
 import { Project as ProjectType } from "./types";
 
@@ -31,7 +31,7 @@ export const projectsData: Record<string, ProjectType> = {
     pid,
     safe_rl,
     haptic_il,
-    shear_insole,
+    quad_pendulum,
 };
 
 export const ProjectAPI = {

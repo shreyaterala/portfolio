@@ -3,7 +3,7 @@ import { Project } from "../types";
 export const haptic: Project = {
     id: "haptic",
     title: "VISTA - Haptic Museum Display",
-    meta: "Oct 2025 - Dec 2025 | Haptics & Assitive Technology",
+    meta: "Aug 2025 - Present | Haptics & Assistive Technology",
     image: "/portfolio/assets/haptic_museum/haptic_museum_main.jpg",
     category: "Haptics & Assistive Tech",
     technologies: ["Fusion 360", "Arduino", "C++", "Soft Robotics"],

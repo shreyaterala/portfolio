@@ -4,7 +4,7 @@ export const adaptive_push: Project = {
     id: "adaptive_push",
     title: "Adaptive Robotic Pushing with Unknown Mass & Friction",
     meta: "Oct 2026 - Present | Optimal Controls for Space Systems",
-    image: "",
+    image: "/portfolio/assets/adaptive_push/cover.png",
     category: "Robotics & Controls",
     technologies: ["Python", "MuJoCo", "MPC", "Kalman Filter", "Recursive Least Squares", "SO-101", "LeRobot"],
     summary: "An SO-101 arm has to push an object a set distance before a deadline without knowing the object's mass or friction. The approach is model-based: an explicit physics model, online estimation of the unknown parameters from a force sensor and a camera, and receding-horizon MPC that replans as the estimates improve.",

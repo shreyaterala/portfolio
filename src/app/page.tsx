@@ -2,11 +2,12 @@ import Link from "next/link";
 import { CSSProperties } from "react";
 import { ProjectAPI } from "@/lib/data";
 import { dateStamp } from "@/lib/format";
-import { skillGroups } from "@/lib/skills";
+import { resolveToolUsage } from "@/lib/skillMap";
 import { Project } from "@/lib/types";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
 import FilmStrip from "@/components/FilmStrip";
 import ProjectsSection from "@/components/ProjectsSection";
+import SkillMindMap from "@/components/SkillMindMap";
 
 // Hand-picked prints for the hero stack (chosen for photos over diagrams)
 const HERO_PRINTS: { id: string; className: string; tilt: number }[] = [
@@ -47,7 +48,7 @@ export default async function Home() {
                         <div className="flex items-center gap-2 mb-6">
                             <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
                             <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent">
-                                System: Online — Currently @ JHU Robotics
+                                System: Online — Incoming @ Stryker
                             </span>
                         </div>
                         <h1 className="font-serif text-[4.75rem] sm:text-8xl md:text-[8.5rem] leading-[0.82] tracking-tight text-ink">
@@ -131,7 +132,7 @@ export default async function Home() {
                                 Hello! I&rsquo;m a Robotics and Mechanical Engineer passionate about designing technology that feels natural to use. I specialize in bridging the gap between complex electromechanical systems and human intuition, creating assistive technologies that are mechanically robust yet seamlessly integrated into everyday life.
                             </p>
                             <p>
-                                I&rsquo;m currently pursuing my Master&rsquo;s in Robotics at Johns Hopkins University, building on my B.S. in Mechanical Engineering with a minor in Robotics from Georgia Institute of Technology. My academic foundation spans mechanical design, mechatronics, and robotics systems, skills I&rsquo;ve applied across diverse projects and real-world challenges.
+                                I&rsquo;m an incoming Robotics Systems Engineer at Stryker. I recently completed my Master&rsquo;s in Robotics at Johns Hopkins University, building on my B.S. in Mechanical Engineering with a minor in Robotics from Georgia Institute of Technology. My academic foundation spans mechanical design, mechatronics, and robotics systems, skills I&rsquo;ve applied across diverse projects and real-world challenges.
                             </p>
                             <p>
                                 Professionally, I&rsquo;ve developed hardware solutions at Amazon Robotics and Rockwell Automation, and conducted research on lower-limb exoskeletons at the EPIC Lab. Whether I&rsquo;m iterating on designs in the lab or exploring new perspectives outside of it, curiosity drives everything I do.
@@ -153,25 +154,18 @@ export default async function Home() {
                                 Connect with Me!
                             </a>
                         </div>
-
-                        {/* Skills */}
-                        <div id="skills" className="mt-16 scroll-mt-24">
-                            <h3 className="font-serif text-4xl text-ink mb-8">Skills</h3>
-                            <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-x-10 gap-y-8">
-                                {skillGroups.map((group) => (
-                                    <div key={group.axis}>
-                                        <h4 className="font-serif text-2xl text-ink">{group.axis}</h4>
-                                        <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
-                                            {group.blurb}
-                                        </p>
-                                        <p className="mt-2 text-sm text-muted leading-relaxed">
-                                            {group.skills.map((s) => s.name).join(" · ")}
-                                        </p>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
                     </div>
+                </div>
+            </section>
+
+            {/* ─── Skills ──────────────────────────────────────── */}
+            <section id="skills" className="py-24 md:py-32 scroll-mt-16 border-t border-hairline">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6">
+                    <h2 className="font-serif text-5xl md:text-6xl leading-[0.95] text-ink">Skills</h2>
+                    <p className="mt-5 mb-10 xl:mb-0 max-w-2xl text-lg text-ink/80 leading-relaxed">
+                        Select a branch to open or close it, or a tool to see where I&rsquo;ve used it.
+                    </p>
+                    <SkillMindMap usage={resolveToolUsage(projects)} />
                 </div>
             </section>
 

@@ -136,7 +136,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     )}
                     <span className="inline-flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-                        <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted">{isOngoing ? "In Progress" : "Archived"}</span>
+                        <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted">{isOngoing ? "In Progress" : "Completed"}</span>
                     </span>
                     </div>
                 </div>

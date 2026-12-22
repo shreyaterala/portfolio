@@ -23,9 +23,9 @@ export const quad_pendulum: Project = {
         "Without integral action, a plant-mass error leaves a steady altitude offset — the clearest next step for robustness"
     ],
     headlineMetrics: [
-        { value: "44.3 s", label: "Best mission with EKF (6 outputs)" },
-        { value: "14", label: "States estimated" },
-        { value: "6", label: "Controller × observer configs" },
+        { value: "44.3 s", label: "Best mission with EKF" },
+        { value: "70%", label: "Faster than the linear observer" },
+        { value: "14", label: "States estimated from 6 measurements" },
     ],
     myContribution: "Team of 2 — eigenvalue-placement controller, LQR tuning, waypoint logic & path ordering, EKF observer",
     content: `<div>
@@ -189,7 +189,7 @@ export const quad_pendulum: Project = {
                 </tbody>
             </table>
         </div>
-        <p>Full-state feedback is the speed ceiling. With only 6 measurements, switching from the linear observer to the EKF cut the best mission time from 146 s to 44 s, within 9 s of the full-state baseline.</p>
+        <p>Full-state feedback is the speed ceiling. With only 6 measurements, switching from the linear observer to the EKF cut the best mission time by 70%, from 146.4 s to 44.3 s, within 9 s of the full-state baseline. For both observers, a larger <code>dmax</code> than the one listed makes the loop diverge.</p>
 
         <div class="video-container" style="margin-top: 1.5rem;">
             <video controls loop muted playsInline class="w-full h-auto rounded-lg">
@@ -201,7 +201,7 @@ export const quad_pendulum: Project = {
 
         <h2>Robustness & Limitations</h2>
         <ul>
-            <li><strong>Parameter uncertainty:</strong> the controllers tolerate ±20% body-inertia error and ±10% pendulum-length error.</li>
+            <li><strong>Parameter uncertainty:</strong> the controllers tolerate ±20% body-inertia error and ±10% pendulum-length error. The one slow case is the EKF controller with a pendulum 10% shorter than modeled, which still finishes but takes about 91 s.</li>
             <li><strong>Mass error:</strong> none of the controllers has integral action, so a plant-mass error leaves a steady altitude offset larger than the 1 mm arrival tolerance and the mission never completes. Adding integral states on position is the natural next step.</li>
         </ul>
     </div>`,

@@ -14,10 +14,17 @@ export interface ExperienceItem {
 
 export const experienceData: ExperienceItem[] = [
     {
+        id: "stryker",
+        institution: "Stryker",
+        role: "Robotics Systems Engineer",
+        date: "Incoming",
+        type: "work"
+    },
+    {
         id: "jhu",
         institution: "Johns Hopkins University",
         role: "M.S.E. in Robotics",
-        date: "Expected Dec 2026",
+        date: "Dec 2026",
         type: "education"
     },
     {

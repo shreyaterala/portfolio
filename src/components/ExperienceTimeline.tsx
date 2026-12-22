@@ -17,7 +17,7 @@ export default function ExperienceTimeline() {
                         Experience
                     </h2>
                     <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
-                        Click any work role for details
+                        Click past roles for details
                     </p>
                 </div>
 
@@ -34,7 +34,7 @@ export default function ExperienceTimeline() {
 }
 
 function Stop({ item }: { item: ExperienceItem }) {
-    const expandable = item.type === "work";
+    const expandable = Boolean(item.accomplishments?.length);
 
     const row = (
         <div className="grid grid-cols-[2.75rem_minmax(0,1fr)_auto] sm:grid-cols-[8.5rem_2.75rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-5">
@@ -81,20 +81,14 @@ function Stop({ item }: { item: ExperienceItem }) {
                         ))}
                     </div>
                 )}
-                {item.accomplishments && item.accomplishments.length > 0 ? (
-                    <ul className="space-y-2">
-                        {item.accomplishments.map((acc, i) => (
-                            <li key={i} className="flex gap-3 text-sm text-ink/80 leading-relaxed">
-                                <span className="text-accent text-[10px] mt-1">✦</span>
-                                {acc}
-                            </li>
-                        ))}
-                    </ul>
-                ) : (
-                    <p className="text-sm text-muted italic leading-relaxed">
-                        Accomplishments will be added once the internship concludes.
-                    </p>
-                )}
+                <ul className="space-y-2">
+                    {item.accomplishments?.map((acc, i) => (
+                        <li key={i} className="flex gap-3 text-sm text-ink/80 leading-relaxed">
+                            <span className="text-accent text-[10px] mt-1">✦</span>
+                            {acc}
+                        </li>
+                    ))}
+                </ul>
             </div>
         </details>
     );

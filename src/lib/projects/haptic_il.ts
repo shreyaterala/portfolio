@@ -3,7 +3,7 @@ import { Project } from "../types";
 export const haptic_il: Project = {
     id: "haptic_il",
     title: "Haptic-Based Imitation Learning for Surgical Applications",
-    meta: "Feb 2026 - Present | Academic Project",
+    meta: "Feb 2026 - Dec 2026 | Academic Project",
     image: "",
     category: "Machine Learning",
     technologies: ["Python", "PyTorch", "ACT", "dVRK", "ROS", "Haptics"],
@@ -22,8 +22,5 @@ export const haptic_il: Project = {
             <li><strong>Simulation:</strong> ACT in the AMBF surgical simulator for developing and testing policy architectures before moving to hardware</li>
         </ul>
         <p>Demonstrations are collected through bilateral teleoperation of the dVRK, with optional neural-network-based force estimation so the operator feels force feedback while recording.</p>
-
-        <h2>Status</h2>
-        <p>This project is in progress. Results will be added here as evaluation completes.</p>
     </div>`,
 };
